@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito - Panini Rediseño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="carritostyle.css" />
+  <script>
+    (function(){
+      try {
+        var acc = JSON.parse(localStorage.getItem('paniniAccessibility') || '{}');
+        if (acc.darkMode) {
+          document.documentElement.classList.add('dark-mode');
+        } else if (acc.manualMode) {
+          document.documentElement.classList.add('light-mode-manual');
+        }
+        if (acc.highContrast) document.documentElement.classList.add('high-contrast');
+      } catch(e){}
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <a href="Inicio.html" class="logo">PANINI</a>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-bar" for="searchInput">
+          <span class="sr-only">Buscar en la tienda</span>
+          <input id="searchInput" type="search" placeholder="Buscar en la tienda..." />
+          <button class="search-submit" aria-label="Buscar">⌕</button>
+        </label>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Atención al cliente">🎧</button>
+        <a href="wishlist.html" class="icon-btn cart-icon-wrap" aria-label="Lista de deseos">
+          <span>♡</span>
+          <span class="cart-badge hidden" id="wishlistBadge">0</span>
+        </a>
+        <a href="carrito.html" class="icon-btn cart-link cart-icon-wrap" aria-label="Carrito">
+          <span>🛒</span>
+          <span class="cart-badge hidden" id="cartBadge">0</span>
+        </a>
+        <button class="icon-btn" id="profileBtn" aria-label="Mi cuenta">👤</button>
+        <button class="access-btn" id="accessToggle" aria-label="Opciones de accesibilidad">⚙</button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Categorías principales">
+  <ul class="nav-list">
+    <li class="nav-item"><a class="nav-link" href="#">Preventas</a></li>
+
+    <li class="nav-item mega-item">
+      <a class="nav-link" href="#">Comics</a>
+      <div class="mega-menu">
+        <div class="mega-panel comics-layout">
+          <div class="mega-intro">
+            <h3>Comics</h3>
+            <p>Explora tus universos favoritos con una navegación más clara y visual.</p>
+          </div>
+
+          <div class="mega-group">
+            <h4>Marvel</h4>
+            <a href="#" class="mega-card">Spider-Man</a>
+            <a href="#" class="mega-card">Iron Man</a>
+            <a href="#" class="mega-card">Captain America</a>
+            <a href="#" class="mega-card">Hulk</a>
+            <a href="#" class="mega-card mega-card-accent">Ver todo Marvel</a>
+          </div>
+
+          <div class="mega-group">
+            <h4>DC Comics</h4>
+            <a href="#" class="mega-card">Batman</a>
+            <a href="#" class="mega-card">Superman</a>
+            <a href="#" class="mega-card">Wonder Woman</a>
+            <a href="#" class="mega-card">Flash</a>
+            <a href="#" class="mega-card mega-card-accent">Ver todo DC</a>
+          </div>
+
+          <div class="mega-group">
+            <h4>Otros comics</h4>
+            <a href="#" class="mega-card">Independientes</a>
+            <a href="#" class="mega-card">Europeos</a>
+            <a href="#" class="mega-card">Alternativos</a>
+            <a href="#" class="mega-card">Colecciones especiales</a>
+            <a href="#" class="mega-card mega-card-accent">Ver todos</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item mega-item">
+      <a class="nav-link" href="#">Manga</a>
+      <div class="mega-menu">
+        <div class="mega-panel manga-layout">
+          <div class="mega-intro">
+            <h3>Manga</h3>
+            <p>Encuentra lecturas japonesas, coreanas y ediciones especiales en un solo lugar.</p>
+          </div>
+
+          <div class="mega-group">
+            <h4>Manga</h4>
+            <a href="#" class="mega-card">Shonen</a>
+            <a href="#" class="mega-card">Shojo</a>
+            <a href="#" class="mega-card">Seinen</a>
+            <a href="#" class="mega-card">Kodomo</a>
+          </div>
+
+          <div class="mega-group">
+            <h4>Manwhas</h4>
+            <a href="#" class="mega-card">Acción</a>
+            <a href="#" class="mega-card">Romance</a>
+            <a href="#" class="mega-card">Fantasia</a>
+            <a href="#" class="mega-card">Drama</a>
+          </div>
+
+          <div class="mega-group">
+            <h4>Novelas</h4>
+            <a href="#" class="mega-card">Light Novels</a>
+            <a href="#" class="mega-card">Fantasia</a>
+            <a href="#" class="mega-card">Aventura</a>
+            <a href="#" class="mega-card">Ediciones especiales</a>
+          </div>
+
+          <div class="mega-group">
+            <h4>Paquetes</h4>
+            <a href="#" class="mega-card">Packs por saga</a>
+            <a href="#" class="mega-card">Colecciones</a>
+            <a href="#" class="mega-card">Bundles</a>
+            <a href="#" class="mega-card">Promociones</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item"><a class="nav-link" href="#">Books Panini</a></li>
+
+    <li class="nav-item mega-item">
+      <a class="nav-link" href="#">Merchandising</a>
+      <div class="mega-menu">
+        <div class="mega-panel merch-layout">
+          <div class="mega-intro">
+            <h3>Merchandising</h3>
+            <p>Productos coleccionables para complementar tu experiencia.</p>
+          </div>
+
+          <div class="mega-group">
+            <h4>Juguetes</h4>
+            <a href="#" class="mega-card">Funkos</a>
+            <a href="#" class="mega-card">Figuras de acción</a>
+            <a href="#" class="mega-card">Coleccionables</a>
+            <a href="#" class="mega-card mega-card-accent">Ver todo</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="nav-item"><a class="nav-link" href="#">Reimpresiones</a></li>
+  </ul>
+</nav>
+  </header>
+
+  <main class="cart-page">
+    <div class="breadcrumb">
+      <a href="Inicio.html">Inicio</a>
+      <span>›</span>
+      <span class="current">Carrito</span>
+    </div>
+
+    <section class="cart-layout">
+      <section class="cart-products">
+        <div class="cart-header-row">
+            <div>
+            <h1>Productos</h1>
+            <p id="itemCountText">0 productos</p>
+            </div>
+            <button class="clear-cart-btn" id="clearCartBtn">Vaciar carrito</button>
+        </div>
+
+        <div id="cartList"></div>
+        </section>
+
+      <aside class="cart-summary">
+        <h2>Resumen</h2>
+
+        <div class="summary-block">
+          <label for="discountCode">Código de descuento</label>
+          <div class="inline-field">
+            <input
+              type="text"
+              id="discountCode"
+              placeholder="Ingresa tu código"
+              maxlength="7"
+              autocomplete="off"
+            >
+            <button type="button" id="applyDiscountBtn">Aplicar</button>
+          </div>
+          <div id="discountAlert" class="field-alert info hidden" aria-live="polite">
+            Escribe un código de 7 caracteres con 4 letras y 3 números.
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <label for="zipCode">Calcular costo de envío</label>
+          <div class="inline-field">
+            <input
+              type="text"
+              id="zipCode"
+              placeholder="Código postal"
+              maxlength="5"
+              inputmode="numeric"
+              autocomplete="off"
+            >
+            <button type="button" id="calcShippingBtn">Calcular</button>
+          </div>
+          <div id="zipAlert" class="field-alert info hidden" aria-live="polite">
+            Ingresa un código postal mexicano de 5 dígitos.
+          </div>
+        </div>
+
+       <div class="summary-totals">
+        <div class="summary-line">
+          <span>Total parcial:</span>
+          <span id="subtotalValue">$0.00</span>
+        </div>
+
+        <div class="summary-line hidden-line" id="discountRow">
+          <span>Descuento:</span>
+          <span id="discountValue">-$0.00</span>
+        </div>
+
+        <div class="summary-line hidden-line" id="shippingRow">
+          <span>Envío:</span>
+          <span id="shippingValue">$0.00</span>
+        </div>
+
+        <div class="summary-line total">
+          <span>Total a pagar:</span>
+          <span id="totalValue">$0.00</span>
+        </div>
+      </div>
+
+        <div class="summary-buttons">
+          <button class="checkout-btn" type="button" id="checkoutBtn">Finalizar compra</button>
+          <a href="Inicio.html" class="continue-btn">Seguir comprando</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Menú móvil (drawer) -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="logo">PANINI</span>
+        <button class="drawer-close" id="closeDrawer" aria-label="Cerrar menú">×</button>
+      </div>
+
+      <div class="drawer-section-title">Cliente</div>
+      <a href="wishlist.html" class="drawer-link">Lista de deseos</a>
+      <a href="#" class="drawer-link">Servicio al cliente</a>
+
+      <div class="drawer-section-title">Categorías</div>
+      <a href="#" class="drawer-link">Marvel</a>
+      <a href="#" class="drawer-link">DC Comics</a>
+      <a href="#" class="drawer-link">Reimpresiones</a>
+      <a href="#" class="drawer-link">Preventas</a>
+      <a href="#" class="drawer-link">Books Panini</a>
+      <a href="#" class="drawer-link">Merchandising</a>
+      <a href="#" class="drawer-link">Manga</a>
+    </div>
+  </div>
+
+  <aside class="access-panel" id="accessPanel" aria-label="Panel de accesibilidad">
+    <h2 class="panel-title">Accesibilidad</h2>
+    <div class="option-list">
+      <div class="toggle-row">
+        <span>Modo oscuro</span>
+        <button class="switch" id="darkModeSwitch" type="button"></button>
+      </div>
+      <div class="toggle-row">
+        <span>Alto contraste</span>
+        <button class="switch" id="contrastSwitch" type="button"></button>
+      </div>
+      <div class="toggle-row">
+        <span>Lectura por voz</span>
+        <button class="switch" id="voiceSwitch" type="button"></button>
+      </div>
+      <div class="toggle-row" style="flex-direction:column;align-items:flex-start;gap:8px;">
+        <span style="font-weight:600;">Tamaño de texto</span>
+        <div style="display:flex;gap:8px;width:100%;">
+          <button class="font-size-btn" id="fontNormalBtn" aria-label="Texto normal" style="flex:1;min-height:36px;border:1.5px solid #ccc;border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:0.85rem;">A</button>
+          <button class="font-size-btn" id="fontLargeBtn" aria-label="Texto grande" style="flex:1;min-height:36px;border:1.5px solid #ccc;border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:1rem;">A+</button>
+          <button class="font-size-btn" id="fontXLargeBtn" aria-label="Texto muy grande" style="flex:1;min-height:36px;border:1.5px solid #ccc;border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:1.2rem;">A++</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <button class="floating-accessibility" id="floatingAccessToggle" aria-label="Abrir accesibilidad" type="button">♿</button>
+
+  <script>
+// =============================================
+// PANINI SHARED v2 — debe cargarse PRIMERO en todas las páginas
+// Provee: accesibilidad, badges, modo sistema, fuente, menú móvil, perfil btn
+// =============================================
+
+// Guard para evitar doble carga
+if (typeof window._paniniSharedLoaded === 'undefined') {
+window._paniniSharedLoaded = true;
+
+const ACC_KEY = 'paniniAccessibility';
+
+function getAcc() {
+  try { return JSON.parse(localStorage.getItem(ACC_KEY) || '{}'); } catch(e) { return {}; }
+}
+
+function saveAcc() {
+  localStorage.setItem(ACC_KEY, JSON.stringify({
+    manualMode:   true,
+    darkMode:     document.documentElement.classList.contains('dark-mode'),
+    highContrast: document.documentElement.classList.contains('high-contrast'),
+    voiceActive:  document.getElementById('voiceSwitch')?.classList.contains('active') || false,
+    fontSize:     document.body.dataset.fontSize || 'normal'
+  }));
+}
+
+// Aplicar estado guardado INMEDIATAMENTE (evitar flash)
+function applyAcc() {
+  const acc = getAcc();
+  if (acc.darkMode) {
+    document.documentElement.classList.add('dark-mode');
+    document.body.classList.add('dark-mode');
+    document.documentElement.classList.remove('light-mode-manual');
+    document.body.classList.remove('light-mode-manual');
+  } else if (acc.manualMode) {
+    // El usuario eligió el modo claro manualmente: bloquear el auto del sistema
+    document.documentElement.classList.add('light-mode-manual');
+    document.body.classList.add('light-mode-manual');
+    document.documentElement.classList.remove('dark-mode');
+    document.body.classList.remove('dark-mode');
+  }
+  if (acc.highContrast) { document.documentElement.classList.add('high-contrast'); document.body.classList.add('high-contrast'); }
+  if (acc.fontSize && acc.fontSize !== 'normal') {
+    document.body.classList.add('font-' + acc.fontSize);
+    document.body.dataset.fontSize = acc.fontSize;
+  }
+  requestAnimationFrame(() => {
+    const d = document.getElementById('darkModeSwitch');
+    const c = document.getElementById('contrastSwitch');
+    const v = document.getElementById('voiceSwitch');
+    if (d) d.classList.toggle('active', !!acc.darkMode);
+    if (c && acc.highContrast) c.classList.add('active');
+    if (v && acc.voiceActive)  v.classList.add('active');
+    applyFontSizeUI(acc.fontSize || 'normal');
+  });
+}
+
+// Modo automático del sistema
+function applySystemMode() {
+  const acc = getAcc();
+  if (acc.manualMode) return; // usuario eligió manualmente
+  if (!window.matchMedia) return;
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark-mode');
+    document.body.classList.add('dark-mode');
+    requestAnimationFrame(() => {
+      const d = document.getElementById('darkModeSwitch');
+      if (d) d.classList.add('active');
+    });
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (getAcc().manualMode) return;
+    document.documentElement.classList.toggle('dark-mode', e.matches);
+    document.body.classList.toggle('dark-mode', e.matches);
+    const d = document.getElementById('darkModeSwitch');
+    if (d) d.classList.toggle('active', e.matches);
+  });
+}
+
+function toggleDarkMode() {
+  const isDark = document.documentElement.classList.toggle('dark-mode');
+  document.body.classList.toggle('dark-mode', isDark);
+  // Si el usuario desactiva manualmente, marcar como light-mode-manual
+  // para que el @media prefers-color-scheme no lo sobreescriba
+  if (!isDark) {
+    document.documentElement.classList.add('light-mode-manual');
+    document.body.classList.add('light-mode-manual');
+  } else {
+    document.documentElement.classList.remove('light-mode-manual');
+    document.body.classList.remove('light-mode-manual');
+  }
+  const btn = document.getElementById('darkModeSwitch');
+  if (btn) btn.classList.toggle('active', isDark);
+  saveAcc();
+}
+
+function toggleHighContrast() {
+  document.documentElement.classList.toggle('high-contrast');
+  document.body.classList.toggle('high-contrast');
+  const btn = document.getElementById('contrastSwitch');
+  if (btn) btn.classList.toggle('active');
+  saveAcc();
+}
+
+function applyFontSize(size) {
+  document.body.classList.remove('font-large', 'font-xlarge');
+  if (size === 'large')  document.body.classList.add('font-large');
+  if (size === 'xlarge') document.body.classList.add('font-xlarge');
+  document.body.dataset.fontSize = size || 'normal';
+  applyFontSizeUI(size);
+  saveAcc();
+}
+
+function applyFontSizeUI(size) {
+  const map = { normal: 'fontNormalBtn', large: 'fontLargeBtn', xlarge: 'fontXLargeBtn' };
+  Object.entries(map).forEach(([s, id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const active = s === (size || 'normal');
+    el.style.borderColor = active ? '#F03829' : '#ccc';
+    el.style.background  = active ? '#fff5f4' : '#fff';
+    el.style.color       = active ? '#F03829' : '#333';
+  });
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById('cartBadge');
+  if (!badge) return;
+  const items = JSON.parse(localStorage.getItem('cartItems') || '[]');
+  const total = items.reduce((s, i) => s + Number(i.quantity || 0), 0);
+  badge.textContent = total;
+  badge.classList.toggle('hidden', total === 0);
+}
+
+function updateWishlistBadge() {
+  const badge = document.getElementById('wishlistBadge');
+  if (!badge) return;
+  const items = JSON.parse(localStorage.getItem('wishlistItems') || '[]');
+  badge.textContent = items.length;
+  badge.classList.toggle('hidden', items.length === 0);
+}
+
+function setupAccessPanel() {
+  const accessToggle         = document.getElementById('accessToggle');
+  const floatingAccessToggle = document.getElementById('floatingAccessToggle');
+  const accessPanel          = document.getElementById('accessPanel');
+  const darkModeSwitch       = document.getElementById('darkModeSwitch');
+  const contrastSwitch       = document.getElementById('contrastSwitch');
+  const voiceSwitch          = document.getElementById('voiceSwitch');
+  const fontNormalBtn        = document.getElementById('fontNormalBtn');
+  const fontLargeBtn         = document.getElementById('fontLargeBtn');
+  const fontXLargeBtn        = document.getElementById('fontXLargeBtn');
+
+  function togglePanel() { if (accessPanel) accessPanel.classList.toggle('open'); }
+  if (accessToggle)         accessToggle.addEventListener('click', togglePanel);
+  if (floatingAccessToggle) floatingAccessToggle.addEventListener('click', togglePanel);
+  if (darkModeSwitch)  darkModeSwitch.addEventListener('click', toggleDarkMode);
+  if (contrastSwitch)  contrastSwitch.addEventListener('click', toggleHighContrast);
+  if (fontNormalBtn)   fontNormalBtn.addEventListener('click', () => applyFontSize('normal'));
+  if (fontLargeBtn)    fontLargeBtn.addEventListener('click',  () => applyFontSize('large'));
+  if (fontXLargeBtn)   fontXLargeBtn.addEventListener('click', () => applyFontSize('xlarge'));
+
+  if (voiceSwitch) {
+    voiceSwitch.addEventListener('click', () => {
+      voiceSwitch.classList.toggle('active');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        if (voiceSwitch.classList.contains('active')) {
+          const p = window.location.pathname.split('/').pop() || 'Inicio.html';
+          const texts = {
+            'Inicio.html':   'Bienvenido a Panini. Explora destacados, recomendaciones y los más vendidos.',
+            'carrito.html':  'Carrito de compras. Revisa tus productos y finaliza tu compra.',
+            'producto.html': 'Página de producto. Consulta el precio, descripción y disponibilidad.',
+            'wishlist.html': 'Lista de deseos. Aquí están los productos que guardaste.',
+            'perfil.html':   'Perfil de usuario. Gestiona tu cuenta, dirección y pedidos.',
+            'login.html':    'Inicio de sesión. Accede a tu cuenta o crea una nueva.'
+          };
+          const u = new SpeechSynthesisUtterance(texts[p] || 'Tienda Panini México.');
+          u.lang = 'es-MX';
+          window.speechSynthesis.speak(u);
+        }
+      }
+      saveAcc();
+    });
+  }
+
+  // Menú móvil
+  const menuToggle   = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const closeDrawer  = document.getElementById('closeDrawer');
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => { mobileDrawer.classList.add('open'); mobileDrawer.setAttribute('aria-hidden','false'); });
+  }
+  if (closeDrawer && mobileDrawer) {
+    closeDrawer.addEventListener('click', () => { mobileDrawer.classList.remove('open'); mobileDrawer.setAttribute('aria-hidden','true'); });
+  }
+  if (mobileDrawer) {
+    mobileDrawer.addEventListener('click', e => {
+      if (e.target === mobileDrawer) { mobileDrawer.classList.remove('open'); mobileDrawer.setAttribute('aria-hidden','true'); }
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (accessPanel) accessPanel.classList.remove('open');
+      if (mobileDrawer) { mobileDrawer.classList.remove('open'); mobileDrawer.setAttribute('aria-hidden','true'); }
+    }
+  });
+}
+
+function setupProfileBtn() {
+  const profileBtn = document.getElementById('profileBtn');
+  if (profileBtn) {
+    profileBtn.addEventListener('click', () => {
+      window.location.href = localStorage.getItem('isLoggedIn') === 'true' ? 'perfil.html' : 'login.html';
+    });
+  }
+}
+
+// Aplicar inmediatamente
+applyAcc();
+applySystemMode();
+
+// Setup cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
+  setupAccessPanel();
+  setupProfileBtn();
+  updateCartBadge();
+  updateWishlistBadge();
+});
+
+}
+</script>
+  <script src="carrito.js"></script>
+</body>
+</html>
